@@ -4,6 +4,11 @@ import { NorthEast } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
+import trafficIntersection from '../assets/traffic-intersection.webp';
+import trafficSignalRoad from '../assets/traffic-signal-road.webp';
+import commercialLedDisplay from '../assets/commercial-led-display.webp';
+import boomBarrier from '../assets/boom-barrier.webp';
+import publicAddressSpeakers from '../assets/public-address-speakers.webp';
 
 const projects = [
   ['IT', 'MP Police', 2025],
@@ -29,9 +34,9 @@ const projects = [
 
 const filters = ['All', 'Surveillance', 'Display', 'Passive', 'Surveillance+ITMS', 'Traffic Signal+VMD', 'Bodyworn', 'IT', 'CAMC', 'AMC', 'PA System'];
 const projectImages = {
-  IT: '/assets/traffic-intersection.webp', Surveillance: '/assets/traffic-intersection.webp', Display: '/assets/commercial-led-display.webp',
-  Passive: '/assets/boom-barrier.webp', 'Surveillance+ITMS': '/assets/traffic-signal-road.webp', 'Traffic Signal+VMD': '/assets/traffic-signal-road.webp',
-  Bodyworn: '/assets/public-address-speakers.webp', CAMC: '/assets/traffic-intersection.webp', AMC: '/assets/boom-barrier.webp', 'PA System': '/assets/public-address-speakers.webp',
+  IT: trafficIntersection, Surveillance: trafficIntersection, Display: commercialLedDisplay,
+  Passive: boomBarrier, 'Surveillance+ITMS': trafficSignalRoad, 'Traffic Signal+VMD': trafficSignalRoad,
+  Bodyworn: publicAddressSpeakers, CAMC: trafficIntersection, AMC: boomBarrier, 'PA System': publicAddressSpeakers,
 };
 
 export default function Projects() {
@@ -47,7 +52,7 @@ export default function Projects() {
           {filters.map((filter) => <button key={filter} type="button" className={`filter-btn ${activeFilter === filter ? 'active' : ''}`} onClick={() => setActiveFilter(filter)} aria-pressed={activeFilter === filter}>{filter}</button>)}
         </Box>
         <Box className="projects-grid" aria-live="polite">
-          {visibleProjects.map((project) => <article className="project-card" key={project.id} style={{ backgroundImage: `linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.12)),url(${projectImages[project.category] || '/assets/traffic-intersection.webp'})` }}>
+          {visibleProjects.map((project) => <article className="project-card" key={project.id} style={{ backgroundImage: `linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.12)),url(${projectImages[project.category] || trafficIntersection})` }}>
             <span className="scope">{project.category}</span>
             <Box><div className="project-year">{project.year}</div><Typography component="h3">{project.name}</Typography><Typography component="p">Project portfolio entry · {project.year}</Typography></Box>
           </article>)}

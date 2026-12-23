@@ -1,5 +1,5 @@
 /* React + MUI layout refinements for the converted Sensecure site. */
-.header-toolbar{max-width:1180px;margin:0 auto;width:100%;min-height:82px!important;padding-left:0!important;padding-right:0!important}
+.header-toolbar{max-width:1180px;margin:0 auto;width:100%;padding-left:0!important;padding-right:0!important}
 .desktop-nav{display:flex;align-items:center;gap:8px}
 .desktop-nav .nav-link{min-width:0;padding:13px 12px!important;border-radius:0!important;background:transparent!important}
 .desktop-nav .nav-link:hover{background:transparent!important}
@@ -19,7 +19,7 @@
 .center-action{text-align:center;margin-top:48px}
 .center-action .MuiButton-root{font-size:12px}
 .feature-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:60px}
-.feature-visual{position:relative;min-width:0}
+.feature-visual{position:relative;min-width:0px}
 .feature-copy .MuiButton-root{margin-top:12px}
 .feature-copy h2{color:#202a32}
 .feature-copy p{color:#68727a}

@@ -1,6 +1,7 @@
 import { Box, Container, Grid, Link as MuiLink, Stack, Typography } from '@mui/material';
 import { EmailOutlined, LocationOnOutlined, PhoneOutlined, WhatsApp } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
+import sensecureLogo from '../assets/sensecure-logo.png';
 
 const products = [
   ['Traffic Signal Systems', '/products#traffic-signals'],
@@ -15,7 +16,7 @@ export default function Footer() {
       <Container maxWidth="lg">
         <Grid container spacing={4} className="footer-main">
           <Grid item xs={12} md={4}>
-            <Link to="/" className="footer-brand"><img src="/assets/sensecure-logo.webp" alt="Sensecure logo" /></Link>
+            <Link to="/" className="footer-brand"><img src={sensecureLogo} alt="Sensecure logo" /></Link>
             <Typography className="footer-about">Premier manufacturer and supplier of traffic infrastructure solutions for government projects across India since 2001.</Typography>
             <Stack direction="row" spacing={1} className="footer-social">
               <a href="mailto:info@sensecure.in" aria-label="Email"><EmailOutlined fontSize="small" /></a>

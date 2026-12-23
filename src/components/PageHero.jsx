@@ -1,14 +1,218 @@
-import { Box, Container, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
 
-export default function PageHero({ eyebrow, title, highlight, description }) {
+import { Box, Container, Typography } from '@mui/material';
+import { Link, useLocation } from 'react-router-dom';
+
+export default function PageHero({
+  eyebrow,
+  title,
+  highlight,
+  description,
+  nowrapHighlight = false,
+  secondLine,
+  breadcrumb,
+}) {
+  // Get the current URL
+  const location = useLocation();
+
+  // Automatically identify the current page
+  const currentPage =
+    location.pathname === '/'
+      ? 'Home'
+      : location.pathname
+          .split('/')
+          .filter(Boolean)
+          .pop()
+          .replace(/-/g, ' ')
+          .replace(/\b\w/g, (char) => char.toUpperCase());
+
+  // Allow a manually supplied breadcrumb, otherwise use the URL
+  const pageName = breadcrumb || currentPage;
+
   return (
-    <Box className="page-hero">
-      <Container maxWidth="lg">
-        <span className="eyebrow">{eyebrow}</span>
-        <Typography component="h1">{title} <span>{highlight}</span></Typography>
-        <Typography component="p">{description}</Typography>
-        <Box className="breadcrumb-line"><Link to="/">Home</Link><span>/</span><span>{eyebrow}</span></Box>
+    <Box
+      component="section"
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        background: 'linear-gradient(120deg, #f6f2e9 0%, #eee9da 100%)',
+        py: { xs: 7, sm: 9, md: 11 },
+        px: 0,
+
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          width: { xs: 220, md: 460 },
+          height: { xs: 220, md: 460 },
+          border: '1px solid rgba(184,121,8,0.10)',
+          borderRadius: '50%',
+          right: { xs: -100, md: -140 },
+          top: { xs: -120, md: -220 },
+          boxShadow:
+            '0 0 0 45px rgba(184,121,8,0.025), 0 0 0 90px rgba(184,121,8,0.018)',
+          pointerEvents: 'none',
+        },
+      }}
+    >
+      <Container
+        maxWidth="xl"
+        sx={{
+          position: 'relative',
+          zIndex: 1,
+          pl: {
+            xs: 5,
+            sm: 5,
+            md: 6,
+            lg: 8,
+          },
+        }}
+      >
+        {/* Eyebrow */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.75,
+            mb: { xs: 2.5, md: 3 },
+          }}
+        >
+          <Box
+            sx={{
+              width: '38px',
+              height: '3px',
+              backgroundColor: '#d6a52e',
+            }}
+          />
+
+          <Typography
+            component="span"
+            sx={{
+              color: '#a87513',
+              fontSize: '12px',
+              fontWeight: 800,
+              letterSpacing: '3px',
+              textTransform: 'uppercase',
+            }}
+          >
+            {eyebrow}
+          </Typography>
+        </Box>
+
+        {/* Main Heading */}
+        <Typography
+          component="h1"
+          sx={{
+            fontFamily: 'Manrope, sans-serif',
+            fontWeight: 800,
+            fontSize: {
+              xs: '34px',
+              sm: '46px',
+              md: '60px',
+              lg: 'clamp(54px, 5vw, 88px)',
+            },
+            lineHeight: 1.15,
+            letterSpacing: {
+              xs: '-1.5px',
+              md: '-3px',
+            },
+            color: '#20272d',
+            width: '100%',
+            mb: 2.5,
+          }}
+        >
+          {title}{' '}
+
+          {highlight && (
+            <Box
+              component="span"
+              sx={{
+                display: 'inline',
+                color: '#b87908',
+                whiteSpace: nowrapHighlight ? 'nowrap' : 'normal',
+              }}
+            >
+              {highlight}
+            </Box>
+          )}
+
+          {secondLine && (
+            <Box
+              component="span"
+              sx={{
+                display: 'block',
+                color: '#20272d',
+                font: 'inherit',
+              }}
+            >
+              {secondLine}
+            </Box>
+          )}
+        </Typography>
+
+        {/* Description */}
+        {description && (
+          <Typography
+            component="p"
+            sx={{
+              maxWidth: '750px',
+              fontSize: { xs: '13px', md: '15px' },
+              lineHeight: 1.9,
+              color: '#687987',
+              mb: 0,
+            }}
+          >
+            {description}
+          </Typography>
+        )}
+
+        {/* Dynamic Breadcrumb */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1.5,
+            mt: 3,
+            fontSize: '13px',
+          }}
+        >
+          <Typography
+            component={Link}
+            to="/"
+            sx={{
+              color: '#b87908',
+              textDecoration: 'none',
+              fontSize: '13px',
+              fontWeight: 600,
+              '&:hover': {
+                textDecoration: 'underline',
+              },
+            }}
+          >
+            Home
+          </Typography>
+
+          {pageName !== 'Home' && (
+            <>
+              <Typography
+                sx={{
+                  color: '#999',
+                  fontSize: '13px',
+                }}
+              >
+                /
+              </Typography>
+
+              <Typography
+                sx={{
+                  color: '#687987',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                }}
+              >
+                {pageName}
+              </Typography>
+            </>
+          )}
+        </Box>
       </Container>
     </Box>
   );

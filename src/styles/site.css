@@ -24,7 +24,7 @@
 
 
 /* =========================================================
-   SENSECURE PREMIUM MOTION SYSTEM — V2
+   SENSECURE PREMIUM MOTION SYSTEM â€” V2
    Restrained enterprise motion, depth and responsive polish
    ========================================================= */
 :root{
@@ -189,7 +189,7 @@ main{transition:opacity .28s ease,transform .28s ease,filter .28s ease}
 
 
 /* =========================================================
-   SENSECURE — OBSIDIAN / SIGNAL AMBER THEME
+   SENSECURE â€” OBSIDIAN / SIGNAL AMBER THEME
    A new visual identity: graphite, warm ivory and signal amber
    ========================================================= */
 :root{
@@ -283,7 +283,7 @@ body::-webkit-scrollbar-thumb{background:linear-gradient(#b97808,#f3bd4e);border
   .hero-home:after,.stat-strip:before,.page-hero:after,.cta-band:after,.cta-band:before{animation:none!important}
 }
 
-/* PROJECT PORTFOLIO — CATEGORY IMAGE BACKGROUNDS */
+/* PROJECT PORTFOLIO â€” CATEGORY IMAGE BACKGROUNDS */
 .project-card{
   min-height:176px;
   padding:24px 25px 22px;
@@ -313,22 +313,22 @@ body::-webkit-scrollbar-thumb{background:linear-gradient(#b97808,#f3bd4e);border
 .project-card p{color:rgba(255,255,255,.86);font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .project-card:hover{transform:translateY(-7px);border-color:#e4a323;box-shadow:0 18px 38px rgba(10,20,28,.24)}
 /* Each portfolio category gets a matching image from the supplied site assets. */
-.project-card:has(.scope){background-image:linear-gradient(90deg,rgba(10,20,28,.78),rgba(10,20,28,.12)),url('../images/command-centre.jpg')}
-.project-card:has(.scope):is([data-card-image="it"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.1)),url('../images/indoor-racks.jpg')}
-.project-card:has(.scope):is([data-card-image="surveillance"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/command-centre.jpg')}
-.project-card:has(.scope):is([data-card-image="camc"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/indoor-racks.jpg')}
-.project-card:has(.scope):is([data-card-image="amc"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/traffic-intersection.jpg')}
-.project-card:has(.scope):is([data-card-image="pa"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/public-address-speakers.jpg')}
-.project-card:has(.scope):is([data-card-image="traffic"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/traffic-signal-road.jpg')}
-.project-card:has(.scope):is([data-card-image="display"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/commercial-led-display.jpg')}
-.project-card:has(.scope):is([data-card-image="passive"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/boom-barrier.jpg')}
-.project-card:has(.scope):is([data-card-image="bodyworn"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/command-centre.jpg')}
-.project-card:has(.scope):is([data-card-image="itms"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../images/traffic-intersection.jpg')}
+.project-card:has(.scope){background-image:linear-gradient(90deg,rgba(10,20,28,.78),rgba(10,20,28,.12)),url('../assets/traffic-intersection.webp')}
+.project-card:has(.scope):is([data-card-image="it"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.1)),url('../assets/traffic-intersection.webp')}
+.project-card:has(.scope):is([data-card-image="surveillance"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/traffic-intersection.webp')}
+.project-card:has(.scope):is([data-card-image="camc"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/traffic-intersection.webp')}
+.project-card:has(.scope):is([data-card-image="amc"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/boom-barrier.webp')}
+.project-card:has(.scope):is([data-card-image="pa"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/public-address-speakers.webp')}
+.project-card:has(.scope):is([data-card-image="traffic"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/traffic-signal-road.webp')}
+.project-card:has(.scope):is([data-card-image="display"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/commercial-led-display.webp')}
+.project-card:has(.scope):is([data-card-image="passive"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/boom-barrier.webp')}
+.project-card:has(.scope):is([data-card-image="bodyworn"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/public-address-speakers.webp')}
+.project-card:has(.scope):is([data-card-image="itms"]){background-image:linear-gradient(90deg,rgba(10,20,28,.88),rgba(10,20,28,.08)),url('../assets/traffic-intersection.webp')}
 @media(max-width:575.98px){.project-card{min-height:158px;padding:19px}.project-card h3{font-size:16px}.project-card .project-year{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.project-card,.project-card:before{transition:none!important}}
 
 
-/* CONTACT PAGE — GOOGLE MAP PANEL */
+/* CONTACT PAGE â€” GOOGLE MAP PANEL */
 .map-panel{height:100%;min-height:620px;padding:clamp(24px,3vw,38px);border:1px solid var(--line,rgba(20,30,40,.12));border-radius:24px;background:var(--surface,#fff);box-shadow:0 18px 50px rgba(15,25,35,.07);display:flex;flex-direction:column}
 .map-panel .tag{display:inline-flex;margin-bottom:14px}
 .map-frame{position:relative;flex:1;min-height:430px;background:#e9edf0;border:1px solid rgba(20,30,40,.10)}

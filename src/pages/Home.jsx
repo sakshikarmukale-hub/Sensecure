@@ -3,17 +3,22 @@ import { Box, Button, Card, CardContent, CardMedia, Container, IconButton, Typog
 import { ArrowBack, ArrowForward, CheckCircle, NorthEast } from '@mui/icons-material';
 import { Link } from 'react-router-dom';
 import SectionHeading from '../components/SectionHeading.jsx';
+import trafficIntersection from '../assets/traffic-intersection.webp';
+import trafficSignalRoad from '../assets/traffic-signal-road.webp';
+import commercialLedDisplay from '../assets/commercial-led-display.webp';
+import boomBarrier from '../assets/boom-barrier.webp';
+import publicAddressSpeakers from '../assets/public-address-speakers.webp';
 
 const slides = [
-  { image: '/assets/traffic-intersection.webp', title: <>Advanced Traffic<br /><span>Infrastructure Solutions</span></>, alt: 'Urban traffic intersection' },
-  { image: '/assets/traffic-signal-road.webp', title: <>Smarter Roads.<br /><span>Safer Journeys.</span></>, alt: 'Traffic signal system on a city road' },
-  { image: '/assets/commercial-led-display.webp', title: <>Connected Information.<br /><span>Clear Communication.</span></>, alt: 'Large commercial LED display' },
+  { image: trafficIntersection, title: <>Advanced Traffic<br /><span>Infrastructure Solutions</span></>, alt: 'Urban traffic intersection' },
+  { image: trafficSignalRoad, title: <>Smarter Roads.<br /><span>Safer Journeys.</span></>, alt: 'Traffic signal system on a city road' },
+  { image: commercialLedDisplay, title: <>Connected Information.<br /><span>Clear Communication.</span></>, alt: 'Large commercial LED display' },
 ];
 
 const products = [
-  { category: 'Traffic management', title: 'Traffic Signal Systems', text: 'Advanced LED traffic signal lights with smart controllers and wireless connectivity for efficient traffic management.', image: '/assets/traffic-signal-road.webp', target: '#traffic-signals' },
-  { category: 'Access control', title: 'Boom Barriers', text: 'Automatic boom barriers with magnetic locks, remote control and access-control integration.', image: '/assets/boom-barrier.webp', target: '#boom-barriers' },
-  { category: 'Digital display', title: 'Commercial Displays', text: 'High-brightness LED displays and variable message signs for traffic information and advertising.', image: '/assets/commercial-led-display.webp', target: '#displays' },
+  { category: 'Traffic management', title: 'Traffic Signal Systems', text: 'Advanced LED traffic signal lights with smart controllers and wireless connectivity for efficient traffic management.', image: trafficSignalRoad, target: '#traffic-signals' },
+  { category: 'Access control', title: 'Boom Barriers', text: 'Automatic boom barriers with magnetic locks, remote control and access-control integration.', image: boomBarrier, target: '#boom-barriers' },
+  { category: 'Digital display', title: 'Commercial Displays', text: 'High-brightness LED displays and variable message signs for traffic information and advertising.', image: commercialLedDisplay, target: '#displays' },
 ];
 
 function Hero() {
@@ -33,8 +38,36 @@ function Hero() {
         <Typography component="h1">{slides[active].title}</Typography>
         <Typography component="p">Premier manufacturer and supplier of Traffic signal systems, PA System, Boom barriers, and commercial displays for government projects across India.</Typography>
         <Box className="hero-actions">
-          <Button component={Link} to="/products" variant="contained" color="primary" endIcon={<NorthEast />}>View Products</Button>
-          <Button component={Link} to="/contact" variant="outlined" className="btn-outline-light">Discuss Your Project</Button>
+          <Button
+  component={Link}
+  to="/products"
+  variant="contained"
+  color="primary"
+  endIcon={<NorthEast />}
+  sx={{
+    transition: "transform 0.3s ease",
+    "&:hover": {
+      transform: "translateY(-5px)",
+    },
+  }}
+>
+  View Products
+</Button>
+
+<Button
+  component={Link}
+  to="/contact"
+  variant="outlined"
+  className="btn-outline-light"
+  sx={{
+    transition: "transform 0.3s ease",
+    "&:hover": {
+      transform: "translateY(-5px)",
+    },
+  }}
+>
+  Discuss Your Project
+</Button>
         </Box>
         <Box className="hero-stats">
           {[['20+', 'Years Experience'], ['ISO', 'Certified'], ['100+', 'Projects Completed']].map(([number, label]) => <div className="hero-stat" key={label}><strong>{number}</strong><span>{label}</span></div>)}
@@ -47,6 +80,41 @@ function Hero() {
       <div className="hero-progress" key={active} />
       <span className="sr-only" aria-live="polite">{slides[active].alt}</span>
     </Box>
+  );
+}
+
+function Counter({ value, suffix = "", duration = 2000 }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    const startTime = performance.now();
+
+    const animate = (currentTime) => {
+      const progress = Math.min(
+        (currentTime - startTime) / duration,
+        1
+      );
+
+      const currentValue = Math.floor(progress * value);
+
+      setCount(currentValue);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(value);
+      }
+    };
+
+    const animationId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationId);
+  }, [value, duration]);
+
+  return (
+    <strong>
+      {count}{suffix}
+    </strong>
   );
 }
 
@@ -75,7 +143,7 @@ export default function Home() {
       <Container maxWidth="lg">
         <Box className="feature-layout">
           <Box className="feature-visual">
-            <img className="feature-image" src="/assets/traffic-intersection.webp" alt="Traffic infrastructure installation" />
+            <img className="feature-image" src={trafficIntersection} alt="Traffic infrastructure installation" />
             <div className="floating-note"><strong>24/7</strong>Support</div>
           </Box>
           <Box className="feature-copy">
@@ -92,16 +160,26 @@ export default function Home() {
     </Box>
 
     <Box component="section" className="stat-strip">
-      <Container maxWidth="lg" className="stats-grid">
-        {[['3', 'Manufacturing Units'], ['60+', 'Expert Team'], ['6+', 'Certifications'], ['28', 'States Covered']].map(([value, label]) => <div className="stat-box" key={label}><strong>{value}</strong><span>{label}</span></div>)}
-      </Container>
-    </Box>
+  <Container maxWidth="lg" className="stats-grid">
+    {[
+      [3, '', 'Manufacturing Units'],
+      [60, '+', 'Expert Team'],
+      [6, '+', 'Certifications'],
+      [28, '', 'States Covered'],
+    ].map(([value, suffix, label]) => (
+      <div className="stat-box" key={label}>
+        <Counter value={value} suffix={suffix} />
+        <span>{label}</span>
+      </div>
+    ))}
+  </Container>
+</Box>
 
     <Box component="section" className="section">
       <Container maxWidth="lg">
         <SectionHeading eyebrow="Our track record" title="Trusted for" highlight="mission-critical projects" description="Delivering security and traffic infrastructure for government organizations across India." />
         <Box className="track-record-layout">
-          <img src="/assets/public-address-speakers.webp" alt="Public address system" />
+          <img src={publicAddressSpeakers} alt="Public address system" />
           <Box className="track-record-copy">
             <div className="display-4 fw-bold text-teal">100+</div>
             <Typography component="h3">Projects Completed</Typography>
