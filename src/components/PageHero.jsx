@@ -1,6 +1,31 @@
 
 import { Box, Container, Typography } from '@mui/material';
 import { Link, useLocation } from 'react-router-dom';
+import { keyframes } from '@emotion/react';
+
+// Entrance animation
+const fadeSlideUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+`;
+
+// Background circle animation
+const orbitFloat = keyframes`
+  from {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  to {
+    transform: translate3d(-18px, 16px, 0) rotate(5deg);
+  }
+`;
 
 export default function PageHero({
   eyebrow,
@@ -11,7 +36,7 @@ export default function PageHero({
   secondLine,
   breadcrumb,
 }) {
-  // Get the current URL
+  // Get current URL
   const location = useLocation();
 
   // Automatically identify the current page
@@ -25,7 +50,7 @@ export default function PageHero({
           .replace(/-/g, ' ')
           .replace(/\b\w/g, (char) => char.toUpperCase());
 
-  // Allow a manually supplied breadcrumb, otherwise use the URL
+  // Dynamic breadcrumb
   const pageName = breadcrumb || currentPage;
 
   return (
@@ -33,23 +58,51 @@ export default function PageHero({
       component="section"
       sx={{
         position: 'relative',
+        isolation: 'isolate',
         overflow: 'hidden',
         background: 'linear-gradient(120deg, #f6f2e9 0%, #eee9da 100%)',
         py: { xs: 7, sm: 9, md: 11 },
         px: 0,
 
+        // Gold dotted background
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          pointerEvents: 'none',
+          backgroundImage:
+            'radial-gradient(rgba(188,128,24,0.18) 0.8px, transparent 0.8px)',
+          backgroundSize: '18px 18px',
+          opacity: 0.55,
+          maskImage: 'linear-gradient(90deg, black, transparent 75%)',
+          zIndex: -1,
+        },
+
+        // Animated circular decoration
         '&::after': {
           content: '""',
           position: 'absolute',
           width: { xs: 220, md: 460 },
           height: { xs: 220, md: 460 },
-          border: '1px solid rgba(184,121,8,0.10)',
+          border: '1px solid rgba(210,138,18,0.18)',
           borderRadius: '50%',
           right: { xs: -100, md: -140 },
           top: { xs: -120, md: -220 },
           boxShadow:
-            '0 0 0 45px rgba(184,121,8,0.025), 0 0 0 90px rgba(184,121,8,0.018)',
+            '0 0 0 45px rgba(210,138,18,0.035), 0 0 0 90px rgba(210,138,18,0.025)',
           pointerEvents: 'none',
+          animation: `${orbitFloat} 18s ease-in-out infinite alternate`,
+          zIndex: -1,
+        },
+
+        // Reduced motion accessibility
+        '@media (prefers-reduced-motion: reduce)': {
+          '&::after': {
+            animation: 'none',
+          },
+          '& *': {
+            animation: 'none',
+          },
         },
       }}
     >
@@ -58,6 +111,7 @@ export default function PageHero({
         sx={{
           position: 'relative',
           zIndex: 1,
+          boxSizing: 'border-box',
           pl: {
             xs: 5,
             sm: 5,
@@ -73,12 +127,14 @@ export default function PageHero({
             alignItems: 'center',
             gap: 1.75,
             mb: { xs: 2.5, md: 3 },
+            animation: `${fadeSlideUp} 0.8s ease both`,
           }}
         >
           <Box
             sx={{
               width: '38px',
               height: '3px',
+              flexShrink: 0,
               backgroundColor: '#d6a52e',
             }}
           />
@@ -117,10 +173,13 @@ export default function PageHero({
             color: '#20272d',
             width: '100%',
             mb: 2.5,
+            overflowWrap: 'normal',
+            animation: `${fadeSlideUp} 0.95s 0.12s ease both`,
           }}
         >
           {title}{' '}
 
+          {/* Highlighted Heading */}
           {highlight && (
             <Box
               component="span"
@@ -134,6 +193,7 @@ export default function PageHero({
             </Box>
           )}
 
+          {/* Optional Second Line */}
           {secondLine && (
             <Box
               component="span"
@@ -158,6 +218,7 @@ export default function PageHero({
               lineHeight: 1.9,
               color: '#687987',
               mb: 0,
+              animation: `${fadeSlideUp} 0.95s 0.24s ease both`,
             }}
           >
             {description}
@@ -166,12 +227,16 @@ export default function PageHero({
 
         {/* Dynamic Breadcrumb */}
         <Box
+          component="nav"
+          aria-label="Breadcrumb"
           sx={{
             display: 'flex',
             alignItems: 'center',
+            flexWrap: 'wrap',
             gap: 1.5,
             mt: 3,
             fontSize: '13px',
+            animation: `${fadeSlideUp} 0.8s 0.35s ease both`,
           }}
         >
           <Typography
@@ -181,8 +246,11 @@ export default function PageHero({
               color: '#b87908',
               textDecoration: 'none',
               fontSize: '13px',
-              fontWeight: 600,
+              fontWeight: 700,
+              transition: 'color 0.25s ease',
+
               '&:hover': {
+                color: '#865607',
                 textDecoration: 'underline',
               },
             }}
@@ -193,6 +261,7 @@ export default function PageHero({
           {pageName !== 'Home' && (
             <>
               <Typography
+                component="span"
                 sx={{
                   color: '#999',
                   fontSize: '13px',
@@ -202,6 +271,8 @@ export default function PageHero({
               </Typography>
 
               <Typography
+                component="span"
+                aria-current="page"
                 sx={{
                   color: '#687987',
                   fontSize: '13px',
